@@ -103,6 +103,7 @@
         <div id="hasil" class="card hasil-container">
             <h2>Hasil Perhitungan</h2>
             <div id="laporan">
+                <p id="tanggalLaporan"></p>
                 <div class="hasil-grid">
                     <div class="result-box">
                         <h3>Total Pemasukan</h3>
@@ -114,51 +115,52 @@
                     </div>
                 </div>
 
-                <hr>
-
-                <h3>Detail Penjualan</h3>
-                <div class="detail-penjualan-mobile">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Produk</th>
-                                <th>Laku</th>
-                                <th>Uang</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Nasi Rp 3.000</td>
-                                <td id="lakuNasi3k">0</td>
-                                <td id="jumlahUangNasi3k">Rp 0</td>
-                            </tr>
-                            <tr>
-                                <td>Nasi Rp 5.000</td>
-                                <td id="lakuNasi5k">0</td>
-                                <td id="jumlahUangNasi5k">Rp 0</td>
-                            </tr>
-                            <tr>
-                                <td>Minuman</td>
-                                <td id="lakuMinuman">0</td>
-                                <td id="jumlahUangMinuman">Rp 0</td>
-                            </tr>
-                            <tr>
-                                <td>Kerupuk</td>
-                                <td id="lakuKerupuk">0</td>
-                                <td id="jumlahUangKerupuk">Rp 0</td>
-                            </tr>
-                            <tr>
-                                <td>Kue Puksi</td>
-                                <td id="lakuKuePuksi">0</td>
-                                <td id="jumlahUangKuePuksi">Rp 0</td>
-                            </tr>
-                            <tr>
-                                <td>Kue Basa</td>
-                                <td id="lakuKueBasa">0</td>
-                                <td id="jumlahUangKueBasa">Rp 0</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div id="detailPenjualanSection">
+                    <hr>
+                    <h3>Detail Penjualan</h3>
+                    <div class="detail-penjualan-mobile">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th>Laku</th>
+                                    <th>Uang</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailTableBody">
+                                <tr id="rowNasi3k">
+                                    <td>Nasi Rp 3.000</td>
+                                    <td id="lakuNasi3k">0</td>
+                                    <td id="jumlahUangNasi3k">Rp 0</td>
+                                </tr>
+                                <tr id="rowNasi5k">
+                                    <td>Nasi Rp 5.000</td>
+                                    <td id="lakuNasi5k">0</td>
+                                    <td id="jumlahUangNasi5k">Rp 0</td>
+                                </tr>
+                                <tr id="rowMinuman">
+                                    <td>Minuman</td>
+                                    <td id="lakuMinuman">0</td>
+                                    <td id="jumlahUangMinuman">Rp 0</td>
+                                </tr>
+                                <tr id="rowKerupuk">
+                                    <td>Kerupuk</td>
+                                    <td id="lakuKerupuk">0</td>
+                                    <td id="jumlahUangKerupuk">Rp 0</td>
+                                </tr>
+                                <tr id="rowKuePuksi">
+                                    <td>Kue Puksi</td>
+                                    <td id="lakuKuePuksi">0</td>
+                                    <td id="jumlahUangKuePuksi">Rp 0</td>
+                                </tr>
+                                <tr id="rowKueBasa">
+                                    <td>Kue Basa</td>
+                                    <td id="lakuKueBasa">0</td>
+                                    <td id="jumlahUangKueBasa">Rp 0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

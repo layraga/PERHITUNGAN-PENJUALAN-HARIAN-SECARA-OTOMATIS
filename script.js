@@ -35,6 +35,14 @@ function muatStokAwal() {
     }
 }
 
+// Fungsi untuk menampilkan tanggal saat ini
+function tampilkanTanggal() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const formattedDate = now.toLocaleDateString('id-ID', options);
+    document.getElementById('tanggalLaporan').textContent = formattedDate;
+}
+
 // Fungsi utama untuk menghitung penjualan
 function hitungPenjualan(event) {
     if (event) {
@@ -83,23 +91,58 @@ function hitungPenjualan(event) {
     document.getElementById('totalPemasukan').textContent = `Rp ${totalPemasukan.toLocaleString('id-ID')}`;
     document.getElementById('totalBarangLaku').textContent = totalBarangLaku;
 
-    document.getElementById('lakuNasi3k').textContent = lakuNasi3k;
-    document.getElementById('jumlahUangNasi3k').textContent = `Rp ${jumlahUangNasi3k.toLocaleString('id-ID')}`;
+    // Sembunyikan semua baris detail penjualan
+    document.querySelectorAll('#detailTableBody tr').forEach(row => {
+        row.style.display = 'none';
+    });
 
-    document.getElementById('lakuNasi5k').textContent = lakuNasi5k;
-    document.getElementById('jumlahUangNasi5k').textContent = `Rp ${jumlahUangNasi5k.toLocaleString('id-ID')}`;
+    // Tampilkan baris hanya jika stok awalnya > 0
+    if (stokNasi3k > 0) {
+        document.getElementById('rowNasi3k').style.display = '';
+        document.getElementById('lakuNasi3k').textContent = lakuNasi3k;
+        document.getElementById('jumlahUangNasi3k').textContent = `Rp ${jumlahUangNasi3k.toLocaleString('id-ID')}`;
+    }
 
-    document.getElementById('lakuMinuman').textContent = lakuMinuman;
-    document.getElementById('jumlahUangMinuman').textContent = `Rp ${jumlahUangMinuman.toLocaleString('id-ID')}`;
+    if (stokNasi5k > 0) {
+        document.getElementById('rowNasi5k').style.display = '';
+        document.getElementById('lakuNasi5k').textContent = lakuNasi5k;
+        document.getElementById('jumlahUangNasi5k').textContent = `Rp ${jumlahUangNasi5k.toLocaleString('id-ID')}`;
+    }
+
+    if (stokMinuman > 0) {
+        document.getElementById('rowMinuman').style.display = '';
+        document.getElementById('lakuMinuman').textContent = lakuMinuman;
+        document.getElementById('jumlahUangMinuman').textContent = `Rp ${jumlahUangMinuman.toLocaleString('id-ID')}`;
+    }
     
-    document.getElementById('lakuKerupuk').textContent = lakuKerupuk;
-    document.getElementById('jumlahUangKerupuk').textContent = `Rp ${jumlahUangKerupuk.toLocaleString('id-ID')}`;
+    if (stokKerupuk > 0) {
+        document.getElementById('rowKerupuk').style.display = '';
+        document.getElementById('lakuKerupuk').textContent = lakuKerupuk;
+        document.getElementById('jumlahUangKerupuk').textContent = `Rp ${jumlahUangKerupuk.toLocaleString('id-ID')}`;
+    }
 
-    document.getElementById('lakuKuePuksi').textContent = lakuKuePuksi;
-    document.getElementById('jumlahUangKuePuksi').textContent = `Rp ${jumlahUangKuePuksi.toLocaleString('id-ID')}`;
+    if (stokKuePuksi > 0) {
+        document.getElementById('rowKuePuksi').style.display = '';
+        document.getElementById('lakuKuePuksi').textContent = lakuKuePuksi;
+        document.getElementById('jumlahUangKuePuksi').textContent = `Rp ${jumlahUangKuePuksi.toLocaleString('id-ID')}`;
+    }
 
-    document.getElementById('lakuKueBasa').textContent = lakuKueBasa;
-    document.getElementById('jumlahUangKueBasa').textContent = `Rp ${jumlahUangKueBasa.toLocaleString('id-ID')}`;
+    if (stokKueBasa > 0) {
+        document.getElementById('rowKueBasa').style.display = '';
+        document.getElementById('lakuKueBasa').textContent = lakuKueBasa;
+        document.getElementById('jumlahUangKueBasa').textContent = `Rp ${jumlahUangKueBasa.toLocaleString('id-ID')}`;
+    }
+
+    // Tampilkan atau sembunyikan seluruh bagian Detail Penjualan
+    const detailPenjualanSection = document.getElementById('detailPenjualanSection');
+    if (stokNasi3k > 0 || stokNasi5k > 0 || stokMinuman > 0 || stokKerupuk > 0 || stokKuePuksi > 0 || stokKueBasa > 0) {
+        detailPenjualanSection.style.display = 'block';
+    } else {
+        detailPenjualanSection.style.display = 'none';
+    }
+
+    // Tampilkan tanggal setelah penghitungan selesai
+    tampilkanTanggal();
 }
 
 // Fungsi untuk mencetak laporan sebagai gambar
@@ -107,9 +150,9 @@ function cetakSebagaiGambar() {
     const laporanElement = document.getElementById('laporan');
     
     html2canvas(laporanElement, {
-        scale: 2, 
+        scale: 4, // Menggunakan skala 4 untuk resolusi gambar yang lebih tinggi
         useCORS: true,
-        backgroundColor: '#e9f5ff'
+        backgroundColor: '#f4f7f6'
     }).then(canvas => {
         const image = canvas.toDataURL('image/png');
         const link = document.createElement('a');
@@ -121,44 +164,40 @@ function cetakSebagaiGambar() {
     });
 }
 
-// Fungsi untuk mencetak laporan sebagai PDF
+// Fungsi untuk mencetak laporan sebagai PDF (pas satu halaman)
 function cetakSebagaiPdf() {
     const laporanElement = document.getElementById('laporan');
 
-    // Menggunakan window.jsPDF.jsPDF untuk memastikan library dimuat dengan benar
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF('p', 'mm', 'a4');
 
-    doc.setFontSize(22);
-    doc.text('Laporan Penjualan Harian', 105, 20, null, null, 'center');
-    doc.setFontSize(12);
-    doc.text(`Tanggal: ${new Date().toLocaleDateString('id-ID')}`, 105, 30, null, null, 'center');
-
-    // Mendapatkan elemen HTML dan mengubahnya menjadi gambar untuk dimasukkan ke PDF
     html2canvas(laporanElement, {
-        scale: 2, 
+        scale: 2, // Menggunakan skala yang lebih kecil untuk efisiensi PDF
         useCORS: true,
-        backgroundColor: '#e9f5ff'
+        backgroundColor: '#f4f7f6'
     }).then(canvas => {
         const imgData = canvas.toDataURL('image/jpeg');
-        const imgWidth = 190; // Lebar gambar dalam mm
-        const pageHeight = 295; // Tinggi halaman A4 dalam mm
-        const imgHeight = canvas.height * imgWidth / canvas.width;
-        let heightLeft = imgHeight;
-        let position = 40; // Posisi awal gambar
+        
+        // Ukuran kertas A4 dalam mm
+        const a4Width = 210;
+        const a4Height = 297;
+        const margin = 10; // Margin 10mm
+        
+        const contentWidth = a4Width - (2 * margin);
+        const contentHeight = a4Height - (2 * margin);
 
-        // Menambahkan gambar ke PDF
-        doc.addImage(imgData, 'JPEG', 10, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
+        // Menghitung skala agar gambar pas di satu halaman
+        const ratio = Math.min(contentWidth / canvas.width, contentHeight / canvas.height);
+        const imgWidth = canvas.width * ratio;
+        const imgHeight = canvas.height * ratio;
 
-        // Jika gambar terlalu panjang, buat halaman baru
-        while (heightLeft >= 0) {
-            position = heightLeft - imgHeight;
-            doc.addPage();
-            doc.addImage(imgData, 'JPEG', 10, position, imgWidth, imgHeight);
-            heightLeft -= pageHeight;
-        }
+        // Menghitung posisi tengah
+        const xPosition = (a4Width - imgWidth) / 2;
+        const yPosition = (a4Height - imgHeight) / 2;
 
+        // Menambahkan gambar ke PDF dengan ukuran yang sudah disesuaikan
+        doc.addImage(imgData, 'JPEG', xPosition, yPosition, imgWidth, imgHeight);
+        
         // Menyimpan file PDF
         doc.save(`Laporan-Penjualan-${new Date().toLocaleDateString('id-ID')}.pdf`);
     });
@@ -180,4 +219,5 @@ document.getElementById('formPenjualan').querySelectorAll('input[type="number"]'
 document.addEventListener('DOMContentLoaded', () => {
     muatStokAwal();
     hitungPenjualan();
+    tampilkanTanggal(); // Panggil fungsi saat halaman pertama kali dimuat
 });

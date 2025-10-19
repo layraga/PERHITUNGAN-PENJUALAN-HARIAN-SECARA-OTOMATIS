@@ -1,269 +1,302 @@
+/* Reset default browser styles */
+body, h1, h2, h3, p, form, input, button, div, header, main, nav, section, article, aside, footer {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+    box-sizing: border-box;
+}
+
+/* Warna dan gaya dasar untuk tema gelap */
 body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: #1c1c1e; /* Latar belakang gelap */
+    line-height: 1.6;
+    color: #f5f5f7; /* Warna teks terang */
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
     padding: 20px;
-    box-sizing: border-box;
 }
 
 .container {
-    background-color: #ffffff;
-    padding: 40px;
+    background: rgba(30, 30, 32, 0.8); /* Latar belakang kontainer semi-transparan yang lebih gelap */
+    backdrop-filter: blur(10px); /* Efek blur pada latar belakang */
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 800px;
-    box-sizing: border-box;
-    display: grid;
-    gap: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); /* Shadow yang lebih dalam */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    width: 95%;
+    max-width: 750px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 40px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 header h1 {
-    font-size: 2.5em;
-    color: #2c3e50;
-    margin: 0;
-    font-weight: 600;
+    font-size: 3em;
+    margin-bottom: 5px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #8a2be2, #00bfff); /* Gradasi ungu-biru */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 header p {
-    color: #7f8c8d;
+    color: #bbb;
     font-size: 1.1em;
-    margin-top: 5px;
 }
 
 .card {
-    background-color: #f8f9fa;
-    padding: 25px;
+    background: rgba(45, 45, 48, 0.7); /* Latar belakang card semi-transparan */
     border-radius: 12px;
-    border: 1px solid #e9ecef;
-    transition: all 0.3s ease;
-}
-
-.card:hover {
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .card h2 {
-    text-align: center;
-    color: #34495e;
+    color: #fff;
     margin-top: 0;
-    border-bottom: 2px solid #3498db;
-    padding-bottom: 10px;
-    font-size: 1.5em;
+    margin-bottom: 20px;
+    font-size: 2em;
+    font-weight: 600;
+    border-bottom: 2px solid #555;
+    padding-bottom: 15px;
+    letter-spacing: 1px;
 }
 
 .input-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
 }
 
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
 .input-group label {
-    display: block;
+    font-size: 1.1em;
+    color: #bbb;
     margin-bottom: 8px;
-    font-weight: 500;
-    color: #34495e;
 }
 
 .input-group input {
-    width: 100%;
     padding: 12px;
-    box-sizing: border-box;
-    border: 1px solid #ced4da;
+    background: #333;
+    border: 1px solid #555;
     border-radius: 8px;
-    font-size: 1em;
-    transition: border-color 0.3s;
+    color: #fff;
+    font-size: 1.1em;
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
 
 .input-group input:focus {
     outline: none;
-    border-color: #3498db;
-    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+    border-color: #00bfff; /* Warna fokus biru cerah */
+    box-shadow: 0 0 8px rgba(0, 191, 255, 0.5);
 }
 
 .button-group {
     display: flex;
-    justify-content: center;
     gap: 15px;
-    margin-top: 20px;
-    flex-wrap: wrap;
+    margin-top: 30px;
+    justify-content: center;
 }
 
 .btn {
-    padding: 12px 25px;
+    padding: 14px 28px;
     border: none;
     border-radius: 8px;
-    font-size: 1em;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    color: white;
+    font-size: 1.1em;
     font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, background 0.3s ease-in-out;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
 .btn-primary {
-    background-color: #28a745;
-    color: #fff;
-}
-
-.btn-primary:hover {
-    background-color: #218838;
-    transform: translateY(-2px);
+    background: linear-gradient(45deg, #00bfff, #3a82f7); /* Gradasi biru */
 }
 
 .btn-secondary {
-    background-color: #6c757d;
-    color: #fff;
-}
-
-.btn-secondary:hover {
-    background-color: #5a6268;
-    transform: translateY(-2px);
+    background: linear-gradient(45deg, #ffd700, #ff8c00); /* Gradasi oranye-kuning */
 }
 
 .btn-pdf {
-    background-color: #dc3545;
-    color: #fff;
-}
-
-.btn-pdf:hover {
-    background-color: #c82333;
-    transform: translateY(-2px);
+    background: linear-gradient(45deg, #e74c3c, #c0392b); /* Gradasi merah */
 }
 
 .hasil-container {
-    background-color: #e9f5ff;
-    border: 1px solid #cce5ff;
-    padding: 30px;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #333;
+}
+
+#tanggalLaporan {
+    text-align: center;
+    font-size: 1.2em;
+    font-style: italic;
+    color: #bbb;
+    margin-bottom: 20px;
 }
 
 .hasil-container h2 {
-    color: #2c3e50;
-    border-bottom: 2px solid #3498db;
-    padding-bottom: 10px;
+    font-size: 2.5em;
+    color: #2ecc71; /* Warna judul hasil hijau cerah */
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #287c48;
 }
 
 .hasil-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 25px;
 }
 
 .result-box {
-    background-color: #ffffff;
+    background: rgba(60, 60, 64, 0.7);
+    border-radius: 12px;
     padding: 20px;
-    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     text-align: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.result-box:hover {
+    transform: translateY(-5px);
 }
 
 .result-box h3 {
+    color: #7fffd4; /* Warna judul result box turquoise */
     margin-top: 0;
-    font-size: 1.2em;
-    color: #34495e;
+    margin-bottom: 15px;
+    font-size: 1.6em;
+    font-weight: 500;
 }
 
-.total-pemasukan {
-    font-size: 2.2em;
-    color: #28a745;
+.total-pemasukan, .total-barang-laku {
+    font-size: 2em;
     font-weight: 700;
+    color: #2ecc71;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
-.total-barang-laku {
-    font-size: 2.2em;
-    color: #3498db;
-    font-weight: 700;
+#detailPenjualanSection {
+    margin-top: 30px;
 }
 
-hr {
+#detailPenjualanSection hr {
     border: 0;
     height: 1px;
-    background-color: #eee;
-    margin: 25px 0;
+    background: #444;
+    margin: 30px 0;
 }
 
-/* Penyesuaian untuk tampilan mobile */
-@media (max-width: 768px) {
-    body {
-        padding: 10px;
-    }
+#detailPenjualanSection h3 {
+    font-size: 1.8em;
+    color: #b19cd9; /* Warna judul detail penjualan ungu lembut */
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #555;
+    letter-spacing: 0.5px;
+}
 
+.detail-penjualan-mobile {
+    overflow-x: auto;
+}
+
+.detail-penjualan-mobile table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: rgba(60, 60, 64, 0.7);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-penjualan-mobile th, .detail-penjualan-mobile td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #444;
+}
+
+.detail-penjualan-mobile th {
+    background-color: #333;
+    color: #eee;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.detail-penjualan-mobile tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsif untuk perangkat mobile */
+@media (max-width: 768px) {
     .container {
         padding: 20px;
-        max-width: 100%;
     }
 
-    .input-grid,
-    .hasil-grid {
+    header h1 {
+        font-size: 2.2em;
+    }
+
+    .input-grid {
         grid-template-columns: 1fr;
     }
 
     .button-group {
         flex-direction: column;
+        width: 100%;
+        gap: 10px;
     }
 
     .btn {
         width: 100%;
+        margin-bottom: 0;
     }
 
-    header h1 {
-        font-size: 2em;
+    .hasil-grid {
+        grid-template-columns: 1fr;
     }
-
-    .total-pemasukan,
-    .total-barang-laku {
-        font-size: 1.8em;
-    }
-}
-
-/* Style untuk detail penjualan versi mobile */
-.detail-penjualan-mobile {
-    overflow-x: auto; /* Agar tabel bisa di-scroll horizontal jika terlalu lebar */
-    margin-top: 15px;
-}
-
-
-.detail-penjualan-mobile table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 10px;
-    font-size: 0.9em;
-}
-
-
-.detail-penjualan-mobile th,
-.detail-penjualan-mobile td {
-    padding: 8px 10px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-    white-space: nowrap; /* Agar teks tidak wrap pada sel kecil */
-}
-
-
-.detail-penjualan-mobile th {
-    background-color: #f2f2f2;
-    font-weight: 600;
-}
-
-
-.detail-penjualan-mobile tbody tr:nth-child(even) {
-    background-color: #f9f9f9;
-}
-
-
-/* Responsive adjustments */
-@media (max-width: 600px) {
-    .detail-penjualan-mobile th,
-    .detail-penjualan-mobile td {
-        padding: 6px 8px;
-        font-size: 0.85em;
+    
+    .card h2 {
+        font-size: 1.6em;
     }
 }
